@@ -1,26 +1,39 @@
 # Nadiia Haidash
 
-### Computer science student · Helsinki, Finland
+### CS student | developer · Helsinki, Finland
 
-I build software that people can use, play, and remember. My work moves between full-stack products, AI prototypes, and games-with a particular interest in the point where thoughtful design meets engineering.
+I build interactive software — Unity applications for public spaces, full-stack web products and AI prototypes running on real hardware.
 
-[Portfolio](https://nadiikka.github.io/) · [LinkedIn](https://www.linkedin.com/in/nadiia-haidash) · [Itch.io](https://nadiiykka.itch.io/) · [Email](mailto:haidashnadia@gmail.com)
+[**Portfolio**](https://nadiikka.github.io/) · [LinkedIn](https://www.linkedin.com/in/nadiia-haidash) · [itch.io](https://nadiiykka.itch.io/) · [Email](mailto:haidashnadia@gmail.com)
+
+```bash
+$ whoami
+nadiia — BSc Computer Science @ University of Helsinki
+$ cat status.txt
+open to software & game development internships
+```
 
 ## Selected work
 
-- **[AeroRozum](https://blogit.metropolia.fi/tekoalya-tutkimassa/en/2026/05/19/how-metropolia-software-students-worked-with-hardware-and-ai-and-made-it-to-the-top-5-of-finlands-largest-defense-hackathon/)** - Autonomous drone system combining edge AI, sensor fusion, and mission-level search. Our team reached the Top 5 at the Junction × Aalto Defence Hackathon.
-- **Kutojan Elämää** - Shipped a Unity game for a museum in Kauhava, making the lives of traditional weavers tangible through interactive play.
-- **Connect3** — AI-powered platform for helping older adults and younger family members build meaningful social routines; built at Junction 2025.
-- **Aurum** - Voice-enabled service discovery platform built at the STUHI Hackathon. I worked on backend search, bookings, and reviews.
+| Project | What it is | Stack |
+| --- | --- | --- |
+| **[AeroRozum](https://blogit.metropolia.fi/tekoalya-tutkimassa/en/2026/05/19/how-metropolia-software-students-worked-with-hardware-and-ai-and-made-it-to-the-top-5-of-finlands-largest-defense-hackathon/)** | Autonomous drone search system with edge AI and sensor fusion. **Top 5**, Junction × Aalto Defence Hackathon | Python · Jetson Orin · Computer vision |
+| **Kutojan Elämää** | Educational game shipped for a museum in Kauhava, built by two developers in three weeks | Unity · C# |
+| **[Connect3](https://github.com/nadiikka/Connect3)** | AI-assisted platform helping older adults and younger family members build shared routines. **Challenge winner**, Junction 2025 | TypeScript · AI |
+| **[Aurum](https://github.com/nadiikka/Aurum)** | Service discovery with voice search; I built the backend for search, bookings and reviews. STUHI Hackathon | JavaScript · React · ElevenLabs |
 
-## What I work with
+More games, jam entries and experiments on [itch.io](https://nadiiykka.itch.io/), and the process behind each project on my [portfolio](https://nadiikka.github.io/).
 
-**Languages:** Python, TypeScript, JavaScript, C#, Java, SQL  
-**Frameworks & engines:** React, Unity, FastAPI, Flask, Django, Node.js, .NET  
-**Tools:** Git, Docker, AWS, Figma, Blender, LLM APIs
+## Tools
 
-## A little more
+**Core:** Unity · C# · Python · TypeScript · React · Git  
+**Also:** JavaScript · FastAPI · .NET · Node.js · AWS · Docker · SQL · Figma · Blender
 
-I study Computer Science at the University of Helsinki. Before that, I studied Information Technology at Metropolia and game development at Vuoksi. I have also worked on a museum game installation, taken part in the Helsinki Incubators Pathways pre-incubator, and volunteered at Slush and Deep Tech Investor Day.
+## Background
 
-I’m interested in internships and collaborations where design and engineering meet. [Get in touch](mailto:haidashnadia@gmail.com).
+- BSc Computer Science, University of Helsinki (2026 →)
+- Previously: IT at Metropolia, software engineering (TNTU college), game development (Vuoksi)
+- Game developer in an Erasmus+ BIP team at Łódź University of Technology, building a serious game on misinformation
+- Helsinki Incubators Pathways pre-incubator · volunteer at Slush and Deep Tech Investor Day
+
+I enjoy projects where engineering and design meet — [let's talk](mailto:haidashnadia@gmail.com).
