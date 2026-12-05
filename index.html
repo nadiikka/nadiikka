@@ -1,43 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nadiia Haidash — Software Developer Portfolio</title>
-    <meta
-      name="description"
-      content="Nadiia Haidash — Helsinki-based developer, CS student."
-    />
+    <title>Nadiia Haidash — Developer</title>
+    <meta name="description" content="Nadiia Haidash — CS student and developer in Helsinki. Interactive software, games and prototypes, with the process behind them." />
     <meta name="author" content="Nadiia Haidash" />
-    <meta
-      name="keywords"
-      content="Nadiia Haidash, software developer, full-stack developer, game developer, Unity, React, TypeScript, Python, Helsinki, hackathon, portfolio"
-    />
-    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nadiikka.github.io/" />
-
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nadiia Haidash — Software Developer" />
-    <meta
-      property="og:description"
-      content="Games, full-stack apps, and hackathon builds — professional portfolio with personality."
-    />
+    <meta property="og:title" content="Nadiia Haidash — Developer" />
+    <meta property="og:description" content="Interactive software, games and prototypes, with the process behind them." />
     <meta property="og:url" content="https://nadiikka.github.io/" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Nadiia Haidash — Software Developer" />
-    <meta
-      name="twitter:description"
-      content="Software developer portfolio — games, web, AI prototypes."
-    />
+    <script>
+      /* apply saved theme before paint */
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Gochi+Hand&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230b1424' width='32' height='32' rx='6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23e9d8b4' font-family='monospace' font-size='14'%3EN%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23151515'/%3E%3Cpath fill='%23fff' d='M4 4h2v8H4zM10 4h2v8h-2zM6 5h1v2H6zM7 7h1v2H7zM8 8h1v2H8zM9 9h1v2H9z'/%3E%3C/svg%3E" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -45,217 +29,164 @@
         "name": "Nadiia Haidash",
         "jobTitle": "Software Developer",
         "url": "https://nadiikka.github.io/",
-        "sameAs": [
-          "https://www.linkedin.com/in/nadiia-haidash",
-          "https://github.com/nadiikka",
-          "https://nadiiykka.itch.io/"
-        ],
-        "knowsAbout": [
-          "Software Development",
-          "Game Development",
-          "Full-Stack Web Development",
-          "Unity",
-          "TypeScript",
-          "Python"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Helsinki",
-          "addressCountry": "FI"
-        }
+        "sameAs": ["https://www.linkedin.com/in/nadiia-haidash", "https://github.com/nadiikka", "https://nadiiykka.itch.io/"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Helsinki", "addressCountry": "FI" }
       }
     </script>
   </head>
   <body>
-    <div class="ambient" aria-hidden="true">
-      <div class="ambient__orb ambient__orb--1"></div>
-      <div class="ambient__orb ambient__orb--2"></div>
-      <div class="ambient__grain"></div>
-    </div>
-
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" /><feDisplacementMap in="SourceGraphic" scale="4" /></filter>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
-      <div class="wrap">
-        <a class="logo" href="#top" aria-label="Nadiia Haidash home">nadiia<span>.</span>dev</a>
-        <button
-          type="button"
-          class="nav-toggle"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          Menu
-        </button>
-        <nav class="nav-panel" id="site-nav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
+    <header class="topbar wrap">
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">work</a>
+        <a href="#lab">lab</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
+      </nav>
+      <div class="themes" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-set-theme="paper" aria-label="Paper theme"><i></i></button>
+        <button type="button" role="radio" data-set-theme="midnight" aria-label="Midnight theme"><i></i></button>
+        <button type="button" role="radio" data-set-theme="ink" aria-label="Ink blue theme"><i></i></button>
       </div>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">menu</button>
     </header>
 
+    <div class="menu" id="menu" hidden>
+      <nav class="menu__inner wrap" aria-label="Menu">
+        <a href="#top"><span>~/</span>home</a>
+        <a href="#ask"><span>~/</span>ask-me</a>
+        <a href="#work"><span>~/</span>work</a>
+        <a href="#lab"><span>~/</span>lab</a>
+        <a href="#experience"><span>~/</span>experience</a>
+        <a href="#contact"><span>~/</span>contact</a>
+      </nav>
+    </div>
+
     <main id="main">
-      <section class="hero wrap" id="about" aria-labelledby="hero-heading">
-        <div class="hero__inner reveal">
-          <p class="hero__eyebrow">Helsinki · Entrepreneurship &amp; CS</p>
-          <h1 class="hero__name" id="hero-heading">
-            Nadiia <em>Haidash</em>
+      <!-- HERO -->
+      <section class="hero wrap" id="top">
+        <div class="hero__id">
+          <h1 class="hero__name">
+            Nadiia Haidash
+            <svg class="hero__underline" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 70 3, 160 13, 297 4" /></svg>
           </h1>
-          <p class="hero__tagline">
-            Helsinki-based developer. 
-            Building software where ideas meet impact.<span class="hero-cursor" hidden aria-hidden="true"></span>
-          </p>
-          <div class="hero__links">
-            <a
-              class="social-pill"
-              href="https://www.linkedin.com/in/nadiia-haidash"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.127 0 2.063 2.063 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a
-              class="social-pill"
-              href="https://github.com/nadiikka"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-              GitHub
-            </a>
-            <a
-              class="social-pill"
-              href="https://nadiiykka.itch.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2.5L2 7v12.5C2 20.99 3.01 22 4.5 22h15c1.49 0 2.5-1.01 2.5-2.5V7L19.5 2.5h-15zm8.25 4.5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5a.75.75 0 01.75-.75zm-4.5 0a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5a.75.75 0 01.75-.75zm9 0a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5a.75.75 0 01.75-.75z"/></svg>
-              Itch.io
-            </a>
+          <p class="hero__title" id="hero-title"></p>
+        </div>
+        <div class="hero__pitch">
+          <p class="hero__tagline" id="hero-tagline"></p>
+          <p class="hero__status"><span class="dot" aria-hidden="true"></span><span id="hero-status"></span></p>
+        </div>
+        <div class="hero__cta">
+          <a class="btn-hl" href="#contact">get in touch</a>
+          <a class="btn-line" href="#work">go to projects →</a>
+        </div>
+
+        <!-- TERMINAL -->
+        <div class="term" id="term">
+          <div class="term__bar">
+            <span class="term__dots"><i></i><i></i><i></i></span>
+            <span>nadiia@helsinki: ~</span>
+            <span class="term__hint">try: help</span>
           </div>
-          <p class="hero__scroll-hint">Scroll ↓</p>
+          <div class="term__out" id="term-out" aria-live="polite"></div>
+          <form class="term__in" id="term-form" autocomplete="off">
+            <label for="term-input">➜ ~</label>
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+          </form>
         </div>
       </section>
 
-      <section class="section wrap" id="projects" aria-labelledby="projects-title">
-        <header class="section__header">
-          <span class="section__index">01</span>
-          <h2 class="section__title" id="projects-title">Projects</h2>
-          <p class="section__lede">
-            Builds I’m proud to have taken from a sharp idea to something people can try, use, or remember.
-          </p>
-        </header>
-        <p class="projects-status" id="projects-status" role="status" aria-live="polite">
-          Loading from GitHub…
-        </p>
-        <div class="projects-grid projects-grid--featured" id="projects-featured"></div>
-        <h3 class="projects-subtitle" id="projects-more-heading" hidden>More on GitHub</h3>
-        <div class="projects-grid" id="projects-more"></div>
-        <h3 class="projects-subtitle projects-subtitle--itch">Itch.io</h3>
-        <div class="itch-grid" id="itch-games" aria-label="Itch.io games"></div>
-      </section>
-
-      <section class="section wrap" id="experience" aria-labelledby="experience-title">
-        <header class="section__header">
-          <span class="section__index">02</span>
-          <h2 class="section__title" id="experience-title">Experience</h2>
-          <p class="section__lede">
-            Building products, games, and practical experience across technology and entrepreneurship.
-          </p>
-        </header>
-        <div class="timeline" id="timeline-experience"></div>
-      </section>
-
-      <section class="section wrap" id="education" aria-labelledby="education-title">
-        <header class="section__header">
-          <span class="section__index">03</span>
-          <h2 class="section__title" id="education-title">Education</h2>
-          <p class="section__lede">
-            Computer science and software engineering studies.
-          </p>
-        </header>
-        <div class="timeline" id="timeline-education"></div>
-      </section>
-
-      <section class="section wrap" id="leadership" aria-labelledby="leadership-title">
-        <header class="section__header">
-          <span class="section__index">04</span>
-          <h2 class="section__title" id="leadership-title">Leadership &amp; volunteering</h2>
-          <p class="section__lede">
-            Showing up for communities, events, and international projects.
-          </p>
-        </header>
-        <div class="timeline" id="timeline-volunteer"></div>
-      </section>
-
-      <section class="section wrap" id="skills" aria-labelledby="skills-title">
-        <header class="section__header">
-          <span class="section__index">05</span>
-          <h2 class="section__title" id="skills-title">Skills</h2>
-          <p class="section__lede">
-            Languages, frameworks, and tools — hover the rings for a quick read on what I reach for most.
-          </p>
-        </header>
-        <div class="skills-grid" id="skills-grid"></div>
-      </section>
-
-      <section class="section wrap" id="contact" aria-labelledby="contact-title">
-        <header class="section__header">
-          <span class="section__index">06</span>
-          <h2 class="section__title" id="contact-title">Contact</h2>
-        </header>
-        <div class="contact-block reveal">
-          <p class="contact-block__lead">
-            Open to collaborations — especially where entrepreneurship, design, and engineering meet.
-          </p>
-          <a class="contact-block__email" id="contact-email" href="#" hidden></a>
-          <div class="contact-block__socials">
-            <a
-              class="social-pill"
-              href="https://www.linkedin.com/in/nadiia-haidash"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a
-              class="social-pill"
-              href="https://github.com/nadiikka"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              class="social-pill"
-              href="https://nadiiykka.itch.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Itch.io
-            </a>
+      <!-- ASK ME GAME -->
+      <section class="ask wrap" id="ask" aria-labelledby="ask-title">
+        <div class="ask__panel">
+          <header class="ask__head">
+            <h2 id="ask-title" class="px">terminal game <span aria-hidden="true">→</span> ask me</h2>
+            <p class="ask__keys">walk: arrows / WASD · talk: E · or tap</p>
+          </header>
+          <div class="ask__stage">
+            <canvas id="ask-canvas" aria-label="Pixel game: walk up to a version of me and press E to ask a question"></canvas>
+            <div class="ask__labels" id="ask-labels" aria-hidden="true"></div>
+            <div class="ask__prompt px" id="ask-prompt" hidden>E · talk</div>
+            <div class="ask__dialog" id="ask-dialog" hidden role="dialog" aria-live="polite">
+              <p class="ask__who px" id="ask-who"></p>
+              <p class="ask__text" id="ask-text"></p>
+              <div class="ask__actions"><a class="ask__more" id="ask-more" href="#">read more →</a><span class="px ask__next">E ▸</span></div>
+            </div>
+            <button class="ask__start px" id="ask-start" type="button">▶ press to play</button>
           </div>
+        </div>
+        <p class="hand ask__note" aria-hidden="true">every character is a past version of me ↑</p>
+      </section>
+
+      <!-- BENTO -->
+      <section class="wrap" id="work">
+        <header class="sec-head">
+          <h2 class="sec-title"><span class="mono">~/</span>work</h2>
+          <p class="sec-sub">Selected projects. Open one to see how it was built.</p>
+        </header>
+        <div class="bento" id="bento-work"></div>
+      </section>
+
+      <section class="wrap" id="lab">
+        <header class="sec-head">
+          <h2 class="sec-title"><span class="mono">~/</span>lab</h2>
+          <p class="sec-sub">Game jams, coursework and experiments, including unfinished ones.</p>
+        </header>
+        <div class="bento">
+          <article class="tile t-span-7" id="lab-tile"></article>
+          <article class="tile t-span-5 tile--dark" id="gh-tile">
+            <p class="tile__label mono">$ git log --recent</p>
+            <ul class="gh" id="gh-list"><li class="muted">loading repositories…</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="experience">
+        <header class="sec-head">
+          <h2 class="sec-title"><span class="mono">~/</span>experience</h2>
+        </header>
+        <div class="bento">
+          <article class="tile t-span-7">
+            <div class="tabs" role="tablist" id="xp-tabs">
+              <button role="tab" aria-selected="true" data-type="work">work</button>
+              <button role="tab" aria-selected="false" data-type="education">education</button>
+              <button role="tab" aria-selected="false" data-type="volunteer">volunteering</button>
+            </div>
+            <ol class="xp" id="xp-list"></ol>
+          </article>
+          <article class="tile t-span-5" id="skills-tile"></article>
+        </div>
+      </section>
+
+      <section class="wrap" id="contact">
+        <div class="contact tile">
+          <p class="tile__label mono">$ ./contact.sh</p>
+          <h2 class="contact__title">Let's build something together.</h2>
+          <p class="contact__lede" id="contact-status"></p>
+          <a class="contact__email" id="contact-email" href="#"></a>
+          <ul class="contact__links" id="contact-links"></ul>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>© <span id="year"></span> Nadiia Haidash</span>
-      </div>
+    <footer class="foot wrap mono">
+      <span>© <span id="year"></span> Nadiia Haidash</span>
+      <span>hand-coded · no framework · <a href="https://github.com/nadiikka/nadiikka" target="_blank" rel="noopener">source</a></span>
     </footer>
 
+    <!-- CASE STUDY DRAWER -->
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer__scrim" data-close></div>
+      <article class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <button class="drawer__close mono" type="button" data-close aria-label="Close">esc ✕</button>
+        <div id="drawer-body"></div>
+      </article>
+    </div>
+
     <script type="module" src="js/main.js"></script>
-    <script>
-      const header = document.querySelector(".site-header");
-      const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    </script>
   </body>
 </html>
