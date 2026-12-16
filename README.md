@@ -26,8 +26,13 @@ More games, jam entries and experiments on [itch.io](https://nadiiykka.itch.io/)
 
 ## Tools
 
-**Core:** Unity · C# · Python · TypeScript · React · Git  
-**Also:** JavaScript · FastAPI · .NET · Node.js · AWS · Docker · SQL · Figma · Blender
+**Game development:** Unity · C# · Blender  
+**Languages:** C# · Python · TypeScript · JavaScript · Java · SQL  
+**Web & backend:** React · Node.js · FastAPI · .NET · Django · Flask  
+**AI & hardware:** Computer vision · Edge AI · LLM integration  
+**Cloud & tools:** AWS · Docker · Git · Figma
+
+Always happy to pick up whatever a project needs next.
 
 ## Background
 

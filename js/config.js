@@ -1,7 +1,7 @@
 /* ============================================================
    CONTENT FILE — everything on the site is driven from here.
 
-   ✏️  Texts marked [DRAFT: ...] are placeholders written from your
+   ✏️  Texts marked are placeholders written from your
        CV. They show up as yellow notes so you can find them.
        Replace them before publishing. Empty stages ("") are hidden.
 
@@ -24,50 +24,64 @@ export const PROFILE = {
   githubUsername: "nadiikka",
 };
 
-/* "Ask me" game: talk to past versions of you.
-   outfit = dress colour of that character. link = section to jump to. */
-export const ASK = [
-  {
-    id: "school",
-    label: "school",
-    outfit: "#5b7fd6",
-    lines: [
-      "I'm studying Computer Science at the University of Helsinki.",
-      "Before that: IT at Metropolia, software engineering in Ukraine, and game development at Vuoksi.",
-    ],
-    link: "#experience",
+/* ------------------------------------------------------------
+   GAME: "nadiia.world" — walk around, visit places, collect items.
+   Object ids are fixed (studies, laptop, arcade, bag, mailbox);
+   titles, texts and links are yours to edit.
+   ------------------------------------------------------------ */
+export const WORLD = {
+  intro: [
+    "Hi, I'm Nadiia! Welcome to my little world.",
+    "Walk up to things and press E, or just tap them. There are 5 to find.",
+  ],
+  outro: [
+    "That's everything. Thanks for exploring!",
+    "If you'd like to build something together, the mailbox is always open.",
+  ],
+  places: {
+    studies: {
+      title: "Studies",
+      lines: [
+        "This is Kumpula campus, where I study BSc Computer Science at the University of Helsinki.",
+        "Before that: IT at Metropolia, software engineering in Ukraine and game development at Vuoksi.",
+      ],
+      link: "#experience",
+    },
+    laptop: {
+      title: "Projects",
+      lines: [
+        "Everything I've built lives on this laptop.",
+        "A Unity game for a museum, an edge-AI drone system (Top 5 at Aalto Defense × Junction) and Connect3 (challenge winner at Junction 2025).",
+        "Plus game development work in an Erasmus+ team in Łódź.",
+      ],
+      link: "#work",
+    },
+    arcade: {
+      title: "Games",
+      lines: [
+        "Game jams are where I experiment. BubbleShooter 2D was made for Global Game Jam 2025.",
+        "My small games are playable on itch.io.",
+      ],
+      link: "https://nadiiykka.itch.io/",
+    },
+    bag: {
+      title: "Toolkit",
+      lines: [
+        "Unity and C# for games. Python, TypeScript and React for software.",
+        "Computer vision and edge AI on real hardware, and I like learning whatever a project needs next.",
+      ],
+      link: "#experience",
+    },
+    mailbox: {
+      title: "Contact",
+      lines: [
+        "I'm looking for software and game development internships.",
+        "Write to me: haidashnadia@gmail.com",
+      ],
+      link: "mailto:haidashnadia@gmail.com",
+    },
   },
-  {
-    id: "work",
-    label: "work",
-    outfit: "#4fa37a",
-    lines: [
-      "I built a Unity game for a museum in Kauhava with one teammate in three weeks.",
-      "In Łódź I worked in an international team on a serious game about misinformation.",
-    ],
-    link: "#work",
-  },
-  {
-    id: "hackathons",
-    label: "hackathons",
-    outfit: "#e08a4a",
-    lines: [
-      "Top 5 at the Junction × Aalto Defence Hackathon with an autonomous drone system.",
-      "Challenge winner at Junction 2025 with Connect3.",
-    ],
-    link: "#work",
-  },
-  {
-    id: "contact",
-    label: "say hi",
-    outfit: "#d46a8c",
-    lines: [
-      "I'm looking for software and game development internships.",
-      "Email me: haidashnadia@gmail.com",
-    ],
-    link: "#contact",
-  },
-];
+};
 
 export const STAGES = [
   { key: "proto", label: "Prototype", hint: "First working version" },
@@ -92,10 +106,10 @@ export const BUILDS = [
     links: {},
     process: {
       proto:
-        "With three weeks and two developers, we built the core interaction first and kept everything else as placeholders. [DRAFT: what was the first mechanic? add a screenshot of the early build]",
-      test: "[DRAFT: who tested it first, what confused them, and what you changed]",
-      ship: "Delivered as a public installation for the museum. [DRAFT: photo of it running on site, if available]",
-      post: "[DRAFT: one thing you would change, one thing that worked well]",
+        "With three weeks and two developers, we built the core interaction first and kept everything else as placeholders.",
+      test: "",
+      ship: "Delivered as a public installation for the museum.",
+      post: "",
     },
   },
   {
@@ -104,11 +118,10 @@ export const BUILDS = [
     kind: "Autonomous systems · Hackathon",
     status: "hackathon",
     year: "2026",
-    team: "Team project",
-    role: "[DRAFT: your part]",
+    team: "3 developers · Metropolia",
     pitch:
-      "An autonomous drone search system using edge AI and sensor fusion on real hardware.",
-    tech: ["Python", "Jetson Orin", "Computer vision"],
+      "A real-time perception and reasoning system for autonomous drones, running edge AI on an NVIDIA Jetson.",
+    tech: ["Python", "Jetson Orin Nano", "Computer vision", "Ollama"],
     badge: "Top 5",
     links: {
       article:
@@ -116,10 +129,13 @@ export const BUILDS = [
     },
     process: {
       proto:
-        "Running vision models on a Jetson Orin is a different problem from running them on a laptop. [DRAFT: what was the first technical blocker?]",
-      test: "[DRAFT: first hardware test — what happened?]",
-      ship: "Presented in the acceleration round of the Junction × Aalto Defence Hackathon; the team placed in the Top 5.",
-      post: "[DRAFT: what you learned about working with hardware under time pressure]",
+        "We aimed for mission-level behaviour, not just bounding boxes. The system ran on an NVIDIA Jetson Orin Nano Super wired to a drone stack and USB cameras, in three layers: perception (person-first object detection), reasoning (a decision engine that switches between observing, cautiously following and resuming search) and a fast, deterministic flight loop. An optional LLM narration ran on a separate slow path beside the flight loop, never inside it.",
+      test:
+        "Hardware was the hardest part. The Jetson would not power up reliably from the battery, so we spent most of Saturday on the power tree and fixed it by removing unnecessary conversion stages. Detection went from shaky to repeatable, and early on Sunday we filmed a demo outdoors in a forest, with wind and a person walking through the frame as the target. A servo drop mechanism we tried at 3 a.m. didn't make the final build.",
+      ship:
+        "Demonstrated in simulation and bench conditions with live telemetry at the Aalto Defense × Junction Hackathon. We were among the top five teams pitching for acceleration, and the feedback was that we had exceeded the scope of the challenge.",
+      post:
+        "Estimates are optimistic: \"an hour\" often becomes a day. Power electronics can be harder than code, and debugging right before a demo is part of the job. Next steps would be field hardening, a cleaner camera setup and moving from simulation towards careful hardware integration.",
     },
   },
   {
@@ -129,7 +145,6 @@ export const BUILDS = [
     status: "hackathon",
     year: "2025",
     team: "Team project · Junction 2025",
-    role: "[DRAFT: your part]",
     pitch:
       "An AI-assisted platform that helps older adults and younger family members build shared routines.",
     tech: ["TypeScript", "AI", "Product design"],
@@ -140,7 +155,7 @@ export const BUILDS = [
         "https://www.linkedin.com/feed/update/urn:li:activity:7396536463565389824/",
     },
     process: {
-      proto: "[DRAFT: first version vs. final — what was cut?]",
+      proto: "",
       test: "",
       ship: "Won the SAS challenge at Junction 2025.",
       post: "",
@@ -163,7 +178,7 @@ export const BUILDS = [
         "https://www.linkedin.com/posts/nadiia-haidash_stuhi-hackathon-activity-7422563131132116992-HIkA",
     },
     process: {
-      proto: "[DRAFT: how the team split frontend and backend work]",
+      proto: "",
       test: "",
       ship: "Demonstrated with working voice search at the STUHI Hackathon.",
       post: "",
@@ -180,10 +195,15 @@ export const LAB = [
   { title: "AIAgent — Student Helpmate", tag: "side project", status: "paused", note: "AI-assisted tooling for study workflows.", githubRepo: "AIAgent" },
 ];
 
+export const SKILLS_NOTE =
+  "I pick up new tools fast and like going deeper into whatever a project needs.";
+
 export const SKILLS = [
-  { group: "Core", items: ["Unity", "C#", "Python", "TypeScript", "React", "Git"] },
-  { group: "Proficient", items: ["JavaScript", "FastAPI", ".NET", "Node.js", "AWS", "Figma", "HTML/CSS"] },
-  { group: "Familiar", items: ["Django", "Flask", "Docker", "SQL", "Java", "Blender", "RISC-V"] },
+  { group: "Game development", items: ["Unity", "C#", "Blender", "Game design"] },
+  { group: "Languages", items: ["C#", "Python", "TypeScript", "JavaScript", "Java", "SQL", "RISC-V Assembly"] },
+  { group: "Web & backend", items: ["React", "Node.js", "FastAPI", ".NET", "Django", "Flask", "HTML/CSS"] },
+  { group: "AI & hardware", items: ["Computer vision", "Edge AI", "LLM integration"] },
+  { group: "Cloud & tools", items: ["AWS", "Docker", "Git", "Figma"] },
 ];
 
 export const TIMELINE = [

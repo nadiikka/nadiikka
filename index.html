@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Gochi+Hand&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23151515'/%3E%3Cpath fill='%23fff' d='M4 4h2v8H4zM10 4h2v8h-2zM6 5h1v2H6zM7 7h1v2H7zM8 8h1v2H8zM9 9h1v2H9z'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23141414'/%3E%3Cpath d='M10.5 21.5V10.5L21.5 21.5V10.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,20 +69,15 @@
     <main id="main">
       <!-- HERO -->
       <section class="hero wrap" id="top">
-        <div class="hero__id">
-          <h1 class="hero__name">
-            Nadiia Haidash
-            <svg class="hero__underline" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 70 3, 160 13, 297 4" /></svg>
-          </h1>
+        <div class="hero__main">
+          <h1 class="hero__name">Nadiia Haidash</h1>
           <p class="hero__title" id="hero-title"></p>
-        </div>
-        <div class="hero__pitch">
           <p class="hero__tagline" id="hero-tagline"></p>
+          <div class="hero__cta">
+            <a class="btn" href="#work">View projects</a>
+            <a class="btn btn--ghost" href="#contact">Get in touch</a>
+          </div>
           <p class="hero__status"><span class="dot" aria-hidden="true"></span><span id="hero-status"></span></p>
-        </div>
-        <div class="hero__cta">
-          <a class="btn-hl" href="#contact">get in touch</a>
-          <a class="btn-line" href="#work">go to projects →</a>
         </div>
 
         <!-- TERMINAL -->
@@ -90,12 +85,12 @@
           <div class="term__bar">
             <span class="term__dots"><i></i><i></i><i></i></span>
             <span>nadiia@helsinki: ~</span>
-            <span class="term__hint">try: help</span>
+            <span></span>
           </div>
           <div class="term__out" id="term-out" aria-live="polite"></div>
           <form class="term__in" id="term-form" autocomplete="off">
             <label for="term-input">➜ ~</label>
-            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+            <input id="term-input" type="text" placeholder="type help" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
           </form>
         </div>
       </section>
@@ -104,22 +99,23 @@
       <section class="ask wrap" id="ask" aria-labelledby="ask-title">
         <div class="ask__panel">
           <header class="ask__head">
-            <h2 id="ask-title" class="px">terminal game <span aria-hidden="true">→</span> ask me</h2>
-            <p class="ask__keys">walk: arrows / WASD · talk: E · or tap</p>
+            <h2 id="ask-title" class="px">nadiia.world</h2>
+            <div class="inv" id="inv" aria-label="Items found"></div>
           </header>
           <div class="ask__stage">
-            <canvas id="ask-canvas" aria-label="Pixel game: walk up to a version of me and press E to ask a question"></canvas>
+            <canvas id="ask-canvas" aria-label="Pixel game: walk around my world and visit places to learn about me"></canvas>
             <div class="ask__labels" id="ask-labels" aria-hidden="true"></div>
-            <div class="ask__prompt px" id="ask-prompt" hidden>E · talk</div>
+            <div class="ask__prompt px" id="ask-prompt" hidden>E</div>
+            <div class="ask__toast px" id="ask-toast" role="status" aria-live="polite"></div>
             <div class="ask__dialog" id="ask-dialog" hidden role="dialog" aria-live="polite">
               <p class="ask__who px" id="ask-who"></p>
               <p class="ask__text" id="ask-text"></p>
-              <div class="ask__actions"><a class="ask__more" id="ask-more" href="#">read more →</a><span class="px ask__next">E ▸</span></div>
+              <div class="ask__actions"><a class="ask__more" id="ask-more" href="#">open →</a><span class="px ask__next">E ▸</span></div>
             </div>
-            <button class="ask__start px" id="ask-start" type="button">▶ press to play</button>
+            <button class="ask__start px" id="ask-start" type="button">▶ press start</button>
           </div>
         </div>
-        <p class="hand ask__note" aria-hidden="true">every character is a past version of me ↑</p>
+        <p class="ask__hint mono"><span class="kb">arrows / WASD to walk · E to interact · or just click</span><span class="touch">tap anywhere to walk · tap an object to open it</span></p>
       </section>
 
       <!-- BENTO -->
@@ -175,7 +171,6 @@
 
     <footer class="foot wrap mono">
       <span>© <span id="year"></span> Nadiia Haidash</span>
-      <span>hand-coded · no framework · <a href="https://github.com/nadiikka/nadiikka" target="_blank" rel="noopener">source</a></span>
     </footer>
 
     <!-- CASE STUDY DRAWER -->
