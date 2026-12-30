@@ -1,34 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="day">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nadiia Haidash</title>
-    <meta name="description" content="Nadiia Haidash — CS student and developer in Helsinki. Interactive software, games and prototypes, with the process behind them." />
+    <title>Nadiia Haidash, data analyst and CS student</title>
+    <meta name="description" content="Nadiia Haidash, computer science student at the University of Helsinki. Case studies in data analysis, model evaluation and AI, each with its data, method, findings and limitations." />
     <meta name="author" content="Nadiia Haidash" />
-    <link rel="canonical" href="https://nadiikka.github.io/" />
+    <meta name="theme-color" content="#f7eeea" />
+    <link rel="canonical" href="https://nadiikka.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nadiia Haidash — Developer" />
-    <meta property="og:description" content="Interactive software, games and prototypes, with the process behind them." />
-    <meta property="og:url" content="https://nadiikka.github.io/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:title" content="Nadiia Haidash, data analyst and CS student" />
+    <meta property="og:description" content="I turn data into clear decisions and test whether AI answers can be trusted. Case studies, CV and code." />
+    <meta property="og:url" content="https://nadiikka.vercel.app/" />
+    <meta property="og:image" content="https://nadiikka.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nadiia Haidash, data analyst and computer science student at the University of Helsinki" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
-      /* apply saved theme before paint */
-      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+      /* mark that JS runs; apply the saved theme before paint */
+      document.documentElement.classList.add("js");
+      try {
+        const t = localStorage.getItem("theme");
+        const map = { paper: "day", snow: "day", midnight: "night", ink: "night", dusk: "night" };
+        if (t) document.documentElement.dataset.theme = map[t] || t;
+      } catch (e) {}
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Gochi+Hand&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Ysabeau:ital,wght@0,300..800;1,300..800&family=Nothing+You+Could+Do&family=Victor+Mono:ital,wght@0,400;0,600;1,400&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23141414'/%3E%3Cpath d='M10.5 21.5V10.5L21.5 21.5V10.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%237d1d3f'/%3E%3Cpath d='M10.5 21.5V10.5L21.5 21.5V10.5' fill='none' stroke='%23ffd45a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Nadiia Haidash",
-        "jobTitle": "Software Developer",
-        "url": "https://nadiikka.github.io/",
+        "jobTitle": "Computer science student, data analytics",
+        "url": "https://nadiikka.vercel.app/",
+        "alumniOf": "University of Helsinki",
         "sameAs": ["https://www.linkedin.com/in/nadiia-haidash", "https://github.com/nadiikka", "https://nadiiykka.itch.io/"],
         "address": { "@type": "PostalAddress", "addressLocality": "Helsinki", "addressCountry": "FI" }
       }
@@ -40,146 +51,323 @@
     </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="topbar wrap">
-      <nav class="nav" aria-label="Primary">
-        <a href="#work">work</a>
-        <a href="#lab">lab</a>
-        <a href="#experience">experience</a>
-        <a href="#contact">contact</a>
-      </nav>
-      <div class="themes" role="radiogroup" aria-label="Colour theme">
-        <button type="button" role="radio" data-set-theme="paper" aria-label="Paper theme"><i></i></button>
-        <button type="button" role="radio" data-set-theme="midnight" aria-label="Midnight theme"><i></i></button>
-        <button type="button" role="radio" data-set-theme="ink" aria-label="Ink blue theme"><i></i></button>
+    <header class="topbar">
+      <div class="topbar__inner wrap">
+        <nav class="nav" aria-label="Primary">
+          <a href="#cases">Case studies</a>
+          <a href="#experience">Experience</a>
+          <a href="#also">Games</a>
+          <a href="#contact">Contact</a>
+          <a class="nav__cv" href="Nadiia_Haidash_CV.pdf">CV</a>
+        </nav>
+        <div class="themes" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" aria-checked="true" data-set-theme="day">Day</button>
+          <button type="button" role="radio" data-set-theme="night">Night</button>
+        </div>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
       </div>
-      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">menu</button>
     </header>
 
     <div class="menu" id="menu" hidden>
       <nav class="menu__inner wrap" aria-label="Menu">
-        <a href="#top"><span>~/</span>home</a>
-        <a href="#ask"><span>~/</span>ask-me</a>
-        <a href="#work"><span>~/</span>work</a>
-        <a href="#lab"><span>~/</span>lab</a>
-        <a href="#experience"><span>~/</span>experience</a>
-        <a href="#contact"><span>~/</span>contact</a>
+        <a href="#top">Home</a>
+        <a href="#cases">Case studies</a>
+        <a href="#experience">Experience</a>
+        <a href="#also">Games</a>
+        <a href="#contact">Contact</a>
+        <a href="Nadiia_Haidash_CV.pdf">CV (PDF)</a>
       </nav>
     </div>
 
     <main id="main">
-      <!-- HERO -->
-      <section class="hero wrap" id="top">
-        <div class="hero__main">
+      <!-- HERO: the name is signed, the findings are marked -->
+      <section class="hero" id="top">
+        <div class="hero__grid wrap">
           <h1 class="hero__name">Nadiia Haidash</h1>
-          <p class="hero__title" id="hero-title"></p>
-          <p class="hero__tagline" id="hero-tagline"></p>
-          <div class="hero__cta">
-            <a class="btn" href="#work">View projects</a>
-            <a class="btn btn--ghost" href="#contact">Get in touch</a>
-          </div>
-          <p class="hero__status"><span class="dot" aria-hidden="true"></span><span id="hero-status"></span></p>
-        </div>
-
-        <!-- TERMINAL -->
-        <div class="term" id="term">
-          <div class="term__bar">
-            <span class="term__dots"><i></i><i></i><i></i></span>
-            <span>nadiia@helsinki: ~</span>
-            <span></span>
-          </div>
-          <div class="term__out" id="term-out" aria-live="polite"></div>
-          <form class="term__in" id="term-form" autocomplete="off">
-            <label for="term-input">➜ ~</label>
-            <input id="term-input" type="text" placeholder="type help" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
-          </form>
-        </div>
-      </section>
-
-      <!-- ASK ME GAME -->
-      <section class="ask wrap" id="ask" aria-labelledby="ask-title">
-        <div class="ask__panel">
-          <header class="ask__head">
-            <h2 id="ask-title" class="px">nadiia.world</h2>
-            <div class="inv" id="inv" aria-label="Items found"></div>
-          </header>
-          <div class="ask__stage">
-            <canvas id="ask-canvas" aria-label="Pixel game: walk around my world and visit places to learn about me"></canvas>
-            <div class="ask__labels" id="ask-labels" aria-hidden="true"></div>
-            <div class="ask__prompt px" id="ask-prompt" hidden>E</div>
-            <div class="ask__toast px" id="ask-toast" role="status" aria-live="polite"></div>
-            <div class="ask__dialog" id="ask-dialog" hidden role="dialog" aria-live="polite">
-              <p class="ask__who px" id="ask-who"></p>
-              <p class="ask__text" id="ask-text"></p>
-              <div class="ask__actions"><a class="ask__more" id="ask-more" href="#">open →</a><span class="px ask__next">E ▸</span></div>
+          <div class="hero__main">
+            <p class="hero__title" id="hero-title"><!-- render:hero-title -->Data analyst and computer science student at the University of Helsinki<!-- /render:hero-title --></p>
+            <p class="hero__status"><span class="dot" aria-hidden="true"></span><span id="hero-status"><!-- render:hero-status -->Looking for a summer 2027 internship in data or AI in Helsinki<!-- /render:hero-status --></span></p>
+            <p class="hero__tagline" id="hero-tagline"><!-- render:hero-tagline -->I turn data into clear decisions and test whether AI answers can be trusted.<!-- /render:hero-tagline --></p>
+            <div class="hero__cta">
+              <a class="btn" href="#cases">Read the case studies</a>
+              <a class="btn btn--line" href="Nadiia_Haidash_CV.pdf">Download CV (PDF)</a>
             </div>
-            <button class="ask__start px" id="ask-start" type="button">▶ press start</button>
+          </div>
+
+          <div class="hero__side">
+            <div class="term" id="term">
+              <div class="term__bar"><span>nadiia@helsinki</span></div>
+              <div class="term__out" id="term-out" aria-live="polite"><noscript>Turn on JavaScript to use the terminal. Everything it shows is also on this page.</noscript></div>
+              <form class="term__in" id="term-form" autocomplete="off">
+                <label for="term-input">❯</label>
+                <input id="term-input" type="text" placeholder="type help" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+              </form>
+            </div>
+            <button class="play-link px" type="button" data-play hidden>▶ Rather play? Explore nadiia.world</button>
           </div>
         </div>
-        <p class="ask__hint mono"><span class="kb">arrows / WASD to walk · E to interact · or just click</span><span class="touch">tap anywhere to walk · tap an object to open it</span></p>
+        <div class="wrap"><p class="findings" id="findings"><!-- render:findings -->So far I have <a href="#case-connect3" data-open="connect3">won the <mark>SAS Tech Challenge</mark> at Junction 2025</a>, <a href="#case-aerorozum" data-open="aerorozum">reached the <mark>top 5</mark> at Aalto Defense × Junction 2026</a> and <a href="#case-aiagent" data-open="aiagent">found <mark>1,608 duplicate texts</mark> in my own 53,000-row training set</a>.<!-- /render:findings --></p></div>
       </section>
 
-      <!-- BENTO -->
-      <section class="wrap" id="work">
+      <!-- CASE STUDIES -->
+      <section class="section wrap" id="cases">
         <header class="sec-head">
-          <h2 class="sec-title"><span class="mono">~/</span>work</h2>
-          <p class="sec-sub">Selected projects. Open one to see how it was built.</p>
+          <h2>Case studies</h2>
+          <p>Each study follows the same path: the question, the data, the method, what I found and where the analysis stops.</p>
         </header>
-        <div class="bento" id="bento-work"></div>
+        <div class="ledger" id="ledger"><!-- render:cases -->
+    <div class="ledger__head" aria-hidden="true"><span>Study</span><span>Question</span><span>What came out</span></div>
+    
+    <a class="ledger__row" href="#case-precedent" data-open="precedent">
+      <span class="ledger__study"><b>Precedent</b><small>AI market research, built at a hackathon, Dec 2026</small></span>
+      <span class="ledger__ask">What did competitors do, and what followed each move?</span>
+      <span class="ledger__result">Every claim traced to a source; forecasts graded by a backtest</span>
+    </a>
+    <a class="ledger__row" href="#case-connect3" data-open="connect3">
+      <span class="ledger__study"><b>Connect3</b><small>Personalisation with SAS, built at a hackathon, Nov 2025</small></span>
+      <span class="ledger__ask">When does an older adult need more contact?</span>
+      <span class="ledger__result">Won the SAS Tech Challenge (Best Use of SAS Technologies)</span>
+    </a>
+    <a class="ledger__row" href="#case-aiagent" data-open="aiagent">
+      <span class="ledger__study"><b>Auditing my own text classifier</b><small>Model evaluation for a student support agent, 2025 – 27</small></span>
+      <span class="ledger__ask">How much of my classifier&#39;s accuracy was real?</span>
+      <span class="ledger__result">528 of 10,537 test texts also appear in training</span>
+    </a><!-- /render:cases --></div>
+        <div class="case-pages" id="case-pages"><!-- render:case-pages --><article class="case-page" id="case-precedent">
+    <h2 class="dl__title" id="title-precedent">Precedent</h2>
+    <p class="dl__pitch">Precedent shows founders what their competitors did over the last two years and what followed each move, with a source behind every claim.</p>
+      <figure class="shot"><a href="media/precedent-home.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/precedent-home.webp" alt="Precedent&#39;s start page: a field for a company website and four recorded runs to open" width="1500" height="856" loading="lazy" decoding="async" /></a><figcaption>The start page: paste a website, or open a recorded run.</figcaption></figure>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Strategy, design, development and pitch</dd></div><div><dt>Team</dt><dd>Arctic Express Hackathon, Espoo</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>When</dt><dd>Dec 2026</dd></div><div><dt>Tools</dt><dd>Python, FastAPI, Claude API, Vue</dd></div><div><dt>Result</dt><dd>Every claim traced to a source; forecasts graded by a backtest</dd></div></dl>
+    <p class="dl__links"><a href="https://github.com/nadiikka/ArcticExpress26" target="_blank" rel="noopener">Code on GitHub</a></p>
+    <ol class="dl__stages">
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Question</h3>
+        <p>What did a founder&#39;s competitors actually do over the last two years, what followed each move, and what does that mean for the founder now?</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">2</span><h3>Data</h3>
+        <p>For each competitor, five searches over two years (product, pricing, funding, team, deals), pricing pages as archived month by month, today&#39;s live pricing pages and, if the founder connects it, their own store&#39;s sales. Every page gets an evidence id that the report cites.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">3</span><h3>Method</h3>
+        <p>Claude extracts moves and their outcomes into typed models, reading each outcome only from sources dated after the move. The checks are plain code, not another model call: every move&#39;s sources must name the company, live pages correct stale price history, and every recommendation must rest on moves that passed.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">4</span><h3>Validation</h3>
+        <p>To test the whole pipeline, a backtest reruns it on the web as it stood on a past date and grades the old forecast against what was published afterwards. Success rates come with an 80% Wilson interval, so &quot;worked in 3 of 5&quot; visibly carries a wide range.</p>
+      <figure class="shot"><a href="media/precedent-sources.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/precedent-sources.webp" alt="Sources tab of a Precedent report: 12 moves found, 12 of 12 passed the source check, 15 cited sources listed with date and site" width="1500" height="874" loading="lazy" decoding="async" /></a><figcaption>In this run all 12 moves passed the source check. The report cites 15 of the 186 pages it collected, each with its site and date.</figcaption></figure></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">5</span><h3>Limitations &amp; next</h3>
+        <p>A precedent is not a forecast. &quot;Held&quot; means a company kept a move, not that it paid off, and revenue after a move is shown as correlation, not cause. Snippet-only price history is coarse.</p></li>
+    </ol></article><article class="case-page" id="case-connect3">
+    <h2 class="dl__title" id="title-connect3">Connect3</h2>
+    <p class="dl__pitch">An app that helps older adults stay in touch with their families, and uses wellbeing signals to personalise the support it suggests.</p>
+    <dl class="dl__facts"><div><dt>Team</dt><dd>Team project at Junction 2025, Espoo</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>When</dt><dd>Nov 2025</dd></div><div><dt>Tools</dt><dd>SAS CI360, Python, TypeScript</dd></div><div><dt>Result</dt><dd>Won the SAS Tech Challenge (Best Use of SAS Technologies)</dd></div></dl>
+    <p class="dl__links"><a href="https://github.com/nadiikka/Connect3" target="_blank" rel="noopener">Code on GitHub</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7396536463565389824/" target="_blank" rel="noopener">LinkedIn post</a></p>
+    <ol class="dl__stages">
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Question</h3>
+        <p>How can an app notice when an older adult needs more contact or activity, and personalise what it suggests to them and their family?</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">2</span><h3>Data</h3>
+        <p>Wellbeing signals from the app: daily activity, mood and engagement, summarised on a family dashboard.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">3</span><h3>Method</h3>
+        <p>As a team, we connected SAS Customer Intelligence 360 to a Python app to personalise check-ins and shared challenges from those signals, behind a click-through demo of the voice check-ins and the family dashboard.</p>
+      <figure class="shot"><a href="media/connect3-journey.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/connect3-journey.webp" alt="SAS Customer Intelligence 360 journey: the audience is split by steps, calls with family and today&#39;s events; an AI call agent adapts the voice call, waits three days, and checks again" width="1600" height="878" loading="lazy" decoding="async" /></a><figcaption>The journey in SAS Customer Intelligence 360. Users are split by activity, calls with family and today&#39;s events, and an AI call agent adapts the voice-call script. Three days later the journey checks whether anything changed.</figcaption></figure></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">4</span><h3>Result</h3>
+        <p>Won the SAS Tech Challenge (Best Use of SAS Technologies) at Junction 2025.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">5</span><h3>Limitations &amp; next</h3>
+        <p>A hackathon demo with simulated interactions, not yet tested with older adults or their families.</p></li>
+    </ol></article><article class="case-page" id="case-aiagent">
+    <h2 class="dl__title" id="title-aiagent">Auditing my own text classifier</h2>
+    <p class="dl__pitch">I built an agent that reads a student&#39;s message and points them to the right support. Then I went back and checked how much of its accuracy was real.</p>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Solo: data, models, Flask API, prompt</dd></div><div><dt>Status</dt><dd>Re-evaluating the model</dd></div><div><dt>When</dt><dd>2025 – 27</dd></div><div><dt>Tools</dt><dd>Python, pandas, scikit-learn, Flask, GPT-4o</dd></div><div><dt>Result</dt><dd>528 of 10,537 test texts also appear in training</dd></div></dl>
+    <p class="dl__links"><a href="https://github.com/nadiikka/AIAgent" target="_blank" rel="noopener">Code on GitHub</a></p>
+    <ol class="dl__stages">
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Question</h3>
+        <p>Can a student&#39;s message be routed to the right kind of support from its text alone, and how far can I trust the accuracy I first reported?</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">2</span><h3>Data</h3>
+        <p>A public dataset of 53,043 labelled statements in 7 classes, from Normal (16,351) to Personality disorder (1,201), so the largest class is more than 13 times the smallest. 362 rows have no text. Of the remaining 52,681, 1,608 repeat a statement that appears earlier. A second, 6-topic classifier learns from 35 examples I wrote myself.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">3</span><h3>Method</h3>
+        <p>TF-IDF on words and word pairs, chi² selection of the 5,000 most useful features and a linear SVM, trained on a random 80/20 split. Both models sit behind a Flask API, and GPT-4o turns their output and a reference file of support services into advice.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">4</span><h3>Findings</h3>
+        <p>On that split the model scores 76.5% accuracy and 0.72 macro-F1. But 528 of the 10,537 test texts also appear in the training set, so part of the score is memory, not skill. I&#39;m re-running the evaluation on a deduplicated, stratified split with per-class precision and recall.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">5</span><h3>Limitations &amp; next</h3>
+        <p>A label predicted from text is not a diagnosis, so it should only steer the tone and which services the agent suggests. The topic classifier is far too small to evaluate honestly. Next: confusion matrix, error analysis of the classes it mixes up, and a comparison with a small transformer.</p></li>
+    </ol></article><article class="case-page" id="case-aerorozum">
+    <h2 class="dl__title" id="title-aerorozum">AeroRozum</h2>
+    <p class="dl__pitch">A real-time perception and reasoning system for autonomous drones, running edge AI on an NVIDIA Jetson.</p>
+      <figure class="shot"><a href="media/aerorozum-detection.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/aerorozum-detection.webp" alt="Object detection output: weapons, an FPV drone, a laptop, a drone battery and an operator, each in a labelled box" width="1206" height="777" loading="lazy" decoding="async" /></a><figcaption>Detection output: every object gets a box and a class label.</figcaption></figure>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Market analysis and pitch</dd></div><div><dt>Team</dt><dd>Team of 3 at Aalto Defense × Junction</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Python, Jetson Orin Nano, Computer vision</dd></div></dl>
+    <p class="dl__links"><a href="https://blogit.metropolia.fi/tekoalya-tutkimassa/en/2026/05/19/how-metropolia-software-students-worked-with-hardware-and-ai-and-made-it-to-the-top-5-of-finlands-largest-defense-hackathon/" target="_blank" rel="noopener">Metropolia blog post</a></p>
+    <ol class="dl__stages">
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Prototype</h3>
+        <p>We aimed for mission-level behaviour, not just bounding boxes. The system ran on an NVIDIA Jetson Orin Nano Super wired to a drone stack and USB cameras, in three layers: perception (person-first object detection), reasoning (a decision engine that switches between observing, cautiously following and resuming search) and a fast, deterministic flight loop. An optional LLM narration ran on a separate slow path beside the flight loop, never inside it.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">2</span><h3>Testing</h3>
+        <p>Hardware was the hardest part. The Jetson would not power up reliably from the battery, so we spent most of Saturday on the power tree and fixed it by removing unnecessary conversion stages. Detection became stable and repeatable, and early on Sunday we filmed a demo outdoors in a forest, with wind and a person walking through the frame as the target.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">3</span><h3>Delivery</h3>
+        <p>Demonstrated in simulation and bench conditions with live telemetry at the Aalto Defense × Junction Hackathon. We were among the top five teams pitching for acceleration.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">4</span><h3>Retrospective</h3>
+        <p>Estimates are optimistic: &quot;an hour&quot; often becomes a day. Power electronics can be harder than code, and debugging right before a demo is part of the job.</p></li>
+    </ol></article><article class="case-page" id="case-aurum">
+    <h2 class="dl__title" id="title-aurum">Aurum</h2>
+    <p class="dl__pitch">Service discovery with voice search. I designed the database and built the backend for search, bookings and reviews.</p>
+      <figure class="shot"><a href="media/aurum-database.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/aurum-database.webp" alt="Database schema with 12 tables: users, companies, services, masters, bookings, reviews, client ratings, favorites, promotions, work examples and two blacklists, linked by foreign keys" width="1808" height="1022" loading="lazy" decoding="async" /></a><figcaption>The database I designed: 12 tables for companies, their services and masters, bookings, reviews, ratings and promotions.</figcaption></figure>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Database design and FastAPI backend</dd></div><div><dt>Team</dt><dd>Team project at the STUHI Hackathon</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>FastAPI, Python, React, ElevenLabs</dd></div></dl>
+    <p class="dl__links"><a href="https://github.com/nadiikka/Aurum" target="_blank" rel="noopener">Code on GitHub</a><a href="https://www.linkedin.com/posts/nadiia-haidash_stuhi-hackathon-activity-7422563131132116992-HIkA" target="_blank" rel="noopener">LinkedIn post</a></p>
+    <ol class="dl__stages">
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Delivery</h3>
+        <p>Demonstrated with working voice search at the STUHI Hackathon.</p></li>
+    </ol></article><article class="case-page" id="case-kutojan-elamaa">
+    <h2 class="dl__title" id="title-kutojan-elamaa">Kutojan Elämää</h2>
+    <p class="dl__pitch">A Unity game for a museum in Kauhava that lets visitors experience the daily life of traditional weavers.</p>
+      <figure class="shot"><a href="media/kutojan-title.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/kutojan-title.webp" alt="Kutojan elämää title screen with a play button and settings, levels and info buttons" width="1600" height="896" loading="lazy" decoding="async" /></a><figcaption>The title screen.</figcaption></figure>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Gameplay programming, C# interactions</dd></div><div><dt>Team</dt><dd>2 developers, 3 weeks, City of Kauhava</dd></div><div><dt>Status</dt><dd>Released</dd></div><div><dt>When</dt><dd>2025</dd></div><div><dt>Tools</dt><dd>Unity, C#</dd></div></dl>
+    
+    <ol class="dl__stages">
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Prototype</h3>
+        <p>With three weeks and two developers, we built the core interaction first and kept everything else as placeholders.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">2</span><h3>Testing</h3>
+        <p>We tested with users at every stage and used their feedback to plan the next iteration.</p></li>
+      <li class="dl__stage"><span class="dl__num" aria-hidden="true">3</span><h3>Delivery</h3>
+        <p>Delivered as a public installation for the museum.</p><div class="shots">
+      <figure class="shot"><a href="media/kutojan-loom.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/kutojan-loom.webp" alt="Weaving at a wooden loom in a farmhouse room, with a hand icon showing a swipe to the left" width="1600" height="900" loading="lazy" decoding="async" /></a><figcaption>Weaving at the loom: a swipe passes the shuttle.</figcaption></figure>
+      <figure class="shot"><a href="media/kutojan-info.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/kutojan-info.webp" alt="Finnish text about how weaving was traditionally women&#39;s work done at home" width="1600" height="900" loading="lazy" decoding="async" /></a><figcaption>Short texts in Finnish tell the history behind each task.</figcaption></figure></div></li>
+    </ol></article><!-- /render:case-pages --></div>
       </section>
 
-      <section class="wrap" id="lab">
+      <!-- NOTES (hidden until the first note is in config.js) -->
+      <section class="section wrap" id="notes" hidden>
         <header class="sec-head">
-          <h2 class="sec-title"><span class="mono">~/</span>lab</h2>
-          <p class="sec-sub">Game jams, coursework and experiments, including unfinished ones.</p>
+          <h2>Notes</h2>
+          <p>Short write-ups of what I found in the data.</p>
         </header>
-        <div class="bento">
-          <article class="tile t-span-7" id="lab-tile"></article>
-          <article class="tile t-span-5 tile--dark" id="gh-tile">
-            <p class="tile__label mono">$ git log --recent</p>
-            <ul class="gh" id="gh-list"><li class="muted">loading repositories…</li></ul>
-          </article>
-        </div>
+        <ul class="notes" id="notes-list"><!-- render:notes --><!-- /render:notes --></ul>
       </section>
 
-      <section class="wrap" id="experience">
+      <!-- EXPERIENCE + SKILLS -->
+      <section class="section wrap" id="experience">
         <header class="sec-head">
-          <h2 class="sec-title"><span class="mono">~/</span>experience</h2>
+          <h2>Experience</h2>
         </header>
-        <div class="bento">
-          <article class="tile t-span-7">
-            <div class="tabs" role="tablist" id="xp-tabs">
-              <button role="tab" aria-selected="true" data-type="work">work</button>
-              <button role="tab" aria-selected="false" data-type="education">education</button>
-              <button role="tab" aria-selected="false" data-type="volunteer">volunteering</button>
+        <div class="split">
+          <div>
+            <div class="tabs" role="tablist" id="xp-tabs" aria-label="Experience">
+              <button type="button" role="tab" aria-selected="true" aria-controls="xp-work" data-type="work">Work</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="xp-education" data-type="education">Education</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="xp-volunteer" data-type="volunteer">Volunteering</button>
             </div>
-            <ol class="xp" id="xp-list"></ol>
-          </article>
-          <article class="tile t-span-5" id="skills-tile"></article>
+            <div class="xp" id="xp"><!-- render:xp -->
+    <div class="xp__group is-active" id="xp-work" data-type="work" role="tabpanel"><h3>Work</h3><ol>
+      <li><span class="xp__what"><b>Web Developer</b><a href="https://tellervodrinks.com/" target="_blank" rel="noopener">Tellervo Drinks, Helsinki</a></span><time>2026</time></li>
+      <li><span class="xp__what"><b>Game Developer, Erasmus+ BIP</b>Łódź University of Technology</span><time>2026</time></li>
+      <li><span class="xp__what"><b>Pre-Incubator Participant</b>Pathways, Helsinki Incubators</span><time>2026</time></li>
+      <li><span class="xp__what"><b>Mobile Game Developer Intern</b>City of Kauhava</span><time>2025</time></li>
+      <li><span class="xp__what"><b>Sales &amp; Technical Assistant Intern</b>TechStar, Limerick</span><time>2025</time></li>
+      <li><span class="xp__what"><b>Computer Games Developer</b>Kurikka City Library</span><time>2024</time></li></ol></div>
+    <div class="xp__group" id="xp-education" data-type="education" role="tabpanel"><h3>Education</h3><ol>
+      <li><span class="xp__what"><b>Bachelor&#39;s in Computer Science</b>University of Helsinki</span><time>2026 — 28</time></li>
+      <li><span class="xp__what"><b>Professional Junior Bachelor in Software Engineering</b>Husiatyn College, Ukraine</span><time>2022 — 26</time></li>
+      <li><span class="xp__what"><b>Vocational Qualification in ICT, Game Development</b>Vuoksi Vocational School</span><time>2023 — 25</time></li></ol></div>
+    <div class="xp__group" id="xp-volunteer" data-type="volunteer" role="tabpanel"><h3>Volunteering</h3><ol>
+      <li><span class="xp__what"><b>Deep Tech Investor Day: speaker and session support</b>Helsinki</span><time>2026</time></li>
+      <li><span class="xp__what"><b>Slush</b>Helsinki</span><time>2025, 2026</time></li>
+      <li><span class="xp__what"><b>Erasmus+ Youth Exchange</b>Şanlıurfa, Turkey</span><time>2025</time></li></ol></div><!-- /render:xp --></div>
+          </div>
+          <div class="skills-wrap">
+            <h3>Skills</h3>
+            <div id="skills"><!-- render:skills --><dl class="skills"><div><dt>Data</dt><dd><span class="chip">SQL</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">Data cleaning &amp; validation</span><span class="chip">Dashboards</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">SAS CI360</span></dd></div><div><dt>AI &amp; ML</dt><dd><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Model evaluation</span><span class="chip">AI agents</span><span class="chip">Claude API</span><span class="chip">OpenAI API</span><span class="chip">Prompt writing</span></dd></div><div><dt>Programming</dt><dd><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML/CSS</span></dd></div><div><dt>Backend &amp; tools</dt><dd><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Django</span><span class="chip">React</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Docker</span></dd></div><div><dt>Microsoft</dt><dd><span class="chip">Power Platform</span><span class="chip">SharePoint</span><span class="chip">Teams</span><span class="chip">Lists</span><span class="chip">Copilot</span><span class="chip">PowerPoint</span></dd></div><div><dt>Games &amp; design</dt><dd><span class="chip">Unity</span><span class="chip">Blender</span><span class="chip">Figma</span><span class="chip">User testing</span></dd></div></dl><!-- /render:skills --></div>
+          </div>
         </div>
       </section>
 
-      <section class="wrap" id="contact">
-        <div class="contact tile">
-          <p class="tile__label mono">$ ./contact.sh</p>
+      <!-- ALSO: GAMES & INTERACTIVE -->
+      <section class="section wrap" id="also">
+        <header class="sec-head">
+          <h2>Games and interactive work</h2>
+          <p>I began in game development, and I still love building interactive things and testing them with people.</p>
+        </header>
+
+        <p class="play-row"><button class="btn btn--px px" type="button" data-play hidden>▶ Play nadiia.world</button><span>A small pixel game about me, written in plain JavaScript.</span></p>
+
+        <div class="shelf">
+          <div class="shelf__col">
+            <h3>Builds</h3>
+            <ul class="builds" id="builds"><!-- render:builds -->
+    <li><a href="#case-aerorozum" data-open="aerorozum" class="has-thumb">
+      <span class="builds__text"><b>AeroRozum</b><em class="mark">Top 5</em>
+      <span>A real-time perception and reasoning system for autonomous drones, running edge AI on an NVIDIA Jetson.</span>
+      <small>Autonomous drones, hackathon, 2026</small></span>
+      <img class="builds__thumb" src="media/aerorozum-detection.webp" alt="" width="1206" height="777" loading="lazy" decoding="async" />
+    </a></li>
+    <li><a href="#case-aurum" data-open="aurum" class="has-thumb">
+      <span class="builds__text"><b>Aurum</b>
+      <span>Service discovery with voice search. I designed the database and built the backend for search, bookings and reviews.</span>
+      <small>Service-finding platform, hackathon, 2026</small></span>
+      <img class="builds__thumb" src="media/aurum-database.webp" alt="" width="1808" height="1022" loading="lazy" decoding="async" />
+    </a></li>
+    <li><a href="#case-kutojan-elamaa" data-open="kutojan-elamaa" class="has-thumb">
+      <span class="builds__text"><b>Kutojan Elämää</b>
+      <span>A Unity game for a museum in Kauhava that lets visitors experience the daily life of traditional weavers.</span>
+      <small>Educational museum game, 2025</small></span>
+      <img class="builds__thumb" src="media/kutojan-title.webp" alt="" width="1600" height="896" loading="lazy" decoding="async" />
+    </a></li><!-- /render:builds --></ul>
+          </div>
+          <div class="shelf__col">
+            <h3>Game jams and coursework</h3>
+            <ul class="lab" id="lab"><!-- render:lab -->
+    <li><a href="https://nadiiykka.itch.io/bubbleshooter" target="_blank" rel="noopener">BubbleShooter 2D</a>
+      <span>Bullet-hell game for Finnish Game Jam / Global Game Jam 2025.</span></li>
+    <li><a href="https://isla-isopahkala.itch.io/lights-out" target="_blank" rel="noopener">Light&#39;s Out</a>
+      <span>A short puzzle game.</span></li>
+    <li><a href="https://nadiiykka.itch.io/mysummertrip" target="_blank" rel="noopener">MySummerTrip</a>
+      <span>A small narrative game.</span></li>
+    <li><b>Serious game on misinformation</b>
+      <span>Erasmus+ BIP, Łódź University of Technology: UX, 3D, user testing and pitching.</span></li><!-- /render:lab --></ul>
+            <h3>Recently on GitHub</h3>
+            <ul class="gh" id="gh-list"><li class="muted">Loading repositories…</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact">
+        <div class="contact__inner wrap">
           <h2 class="contact__title">Let's build something together.</h2>
-          <p class="contact__lede" id="contact-status"></p>
-          <a class="contact__email" id="contact-email" href="#"></a>
-          <ul class="contact__links" id="contact-links"></ul>
+          <p class="contact__lede" id="contact-status">I'm looking for a summer 2027 internship in data or AI in Helsinki. Email reaches me fastest.</p>
+          <a class="contact__email" id="contact-email" href="mailto:haidashnadia@gmail.com">haidashnadia@gmail.com</a>
+          <ul class="contact__links" id="contact-links"><!-- render:contact-links --><li><a href="Nadiia_Haidash_CV.pdf">Download CV (PDF)</a></li><li><a href="https://github.com/nadiikka" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/nadiia-haidash" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://nadiiykka.itch.io/" target="_blank" rel="noopener">itch.io</a></li><!-- /render:contact-links --></ul>
+          <p class="foot">© <span id="year"><!-- render:year -->2026<!-- /render:year --></span> Nadiia Haidash, Helsinki</p>
         </div>
       </section>
     </main>
-
-    <footer class="foot wrap mono">
-      <span>© <span id="year"></span> Nadiia Haidash</span>
-    </footer>
 
     <!-- CASE STUDY DRAWER -->
     <div class="drawer" id="drawer" hidden>
       <div class="drawer__scrim" data-close></div>
       <article class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-        <button class="drawer__close mono" type="button" data-close aria-label="Close">esc ✕</button>
+        <button class="drawer__close" type="button" data-close>Close</button>
         <div id="drawer-body"></div>
       </article>
+    </div>
+
+    <!-- GAME: opens from the hero, the games section or the terminal -->
+    <div class="play" id="play" hidden>
+      <div class="play__scrim" data-close-play></div>
+      <div class="play__box" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+        <button class="play__close" type="button" data-close-play>Close</button>
+          <div class="ask" id="ask">
+            <div class="ask__panel">
+              <header class="ask__head">
+                <h3 id="ask-title" class="px">nadiia.world</h3>
+                <div class="inv" id="inv" aria-label="Items found"></div>
+              </header>
+              <div class="ask__stage">
+                <canvas id="ask-canvas" aria-label="Pixel game: walk around my world and visit places to learn about me"></canvas>
+                <div class="ask__labels" id="ask-labels" aria-hidden="true"></div>
+                <div class="ask__prompt px" id="ask-prompt" hidden>E</div>
+                <div class="ask__toast px" id="ask-toast" role="status" aria-live="polite"></div>
+                <div class="ask__dialog" id="ask-dialog" hidden role="dialog" aria-live="polite">
+                  <p class="ask__who px" id="ask-who"></p>
+                  <p class="ask__text" id="ask-text"></p>
+                  <div class="ask__actions"><a class="ask__more" id="ask-more" href="#">Open</a><span class="px ask__next">E ▸</span></div>
+                </div>
+                <button class="ask__start px" id="ask-start" type="button">▶ press start</button>
+              </div>
+            </div>
+            <p class="ask__hint"><span class="kb">Arrows or WASD to walk, E to interact, or just click.</span><span class="touch">Tap anywhere to walk, tap an object to open it.</span></p>
+          </div>
+      </div>
     </div>
 
     <script type="module" src="js/main.js"></script>

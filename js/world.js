@@ -51,13 +51,13 @@ const GIRL_COL = { H: "#4a2e26", h: "#6e4536", S: "#f6d0b1", E: "#1c1424", B: "#
 const ICONS = {
   studies: {
     rows: ["............", "............", ".AAAAAAAAAA.", ".WWWWWWWWWW.", ".WbbWbbWbbW.", ".WWWWWWWWWW.", ".WbbWbbWbbW.", ".WWWWWWWWWW.", ".WWWdddWWWW.", ".WWWdgdWWWW.", ".WWWdgdWWWW.", "............"],
-    col: { A: "#a3a9b1", W: "#e8e6e0", b: "#46627e", d: "#b98a5a", g: "#5d7a96" } },
+    col: { A: "#a3a9b1", W: "#e8e6e0", b: "#7a5560", d: "#b98a5a", g: "#8a6470" } },
   laptop: {
     rows: ["............", "..GGGGGGGG..", "..GBBBBBBG..", "..GBggBBBG..", "..GBBBggBG..", "..GBgBBBBG..", "..GGGGGGGG..", ".SSSSSSSSSS.", "SSSSSSSSSSSS", ".ssssssssss.", "............", "............"],
-    col: { G: "#4b5563", B: "#1e2a4a", g: "#79c0ff", S: "#c8ccd6", s: "#9aa1b0" } },
+    col: { G: "#4b5563", B: "#2a1118", g: "#ffd45a", S: "#c8ccd6", s: "#9aa1b0" } },
   arcade: {
     rows: ["............", "............", "..PPPPPPPP..", ".PPPPPPPPPP.", "PPLPPPPPRPPP", "PLLLPPPRPRPP", "PPLPPPPPRPPP", "PPPPPPPPPPPP", "PPP......PPP", ".P........P.", "............", "............"],
-    col: { P: "#5b5f73", L: "#d0d4e0", R: "#e06c75" } },
+    col: { P: "#5b5f73", L: "#e6d6d2", R: "#e06c75" } },
   bag: {
     rows: ["............", "...WW.WW....", "...WkWWkW...", "..bbbbbbbb..", ".BBBBBBBBBB.", ".BBBBBBBBBB.", ".BBBBGGBBBB.", ".BBBBGGBBBB.", ".BBBBBBBBBB.", ".BBBBBBBBBB.", "..bbbbbbbb..", "............"],
     col: { W: "#f3ead2", k: "#9a8b68", B: "#9a6b45", b: "#6e4a2f", G: "#e0b84f" } },
@@ -92,7 +92,7 @@ export function initWorld({ scrollTo, reduced }) {
 
   let VW = 0, VH = H, camX = 0, camY = 0;
   const cache = {};
-  const isNight = () => document.documentElement.dataset.theme === "midnight";
+  const isNight = () => document.documentElement.dataset.theme === "night";
 
   const solid = new Set();
   for (let x = 0; x < W; x++) { solid.add(`${x},-1`); solid.add(`${x},${H}`); }
@@ -241,24 +241,24 @@ export function initWorld({ scrollTo, reduced }) {
       for (let y = 18; y < 44; y += 4) r(B + 1, y, 46, 1, "#d9d6cf"); // block courses
       for (let gx = B + 4; gx <= B + 39; gx += 7) for (const gy of [17, 26]) {
         r(gx, gy, 6, 7, "#a3a9b1");                                 // aluminium frame
-        r(gx + 1, gy + 1, 4, 5, night ? ((gx + gy) % 3 ? "#ffd98a" : "#2b3542") : "#46627e");
-        if (!night) r(gx + 1, gy + 1, 1, 2, "#7f9fbd");
+        r(gx + 1, gy + 1, 4, 5, night ? ((gx + gy) % 3 ? "#ffd98a" : "#3a2a2e") : "#7a5560");
+        if (!night) r(gx + 1, gy + 1, 1, 2, "#a8838c");
       }
       r(B + 16, 34, 16, 11, "#a3a9b1");                             // entrance frame
       r(B + 17, 35, 14, 10, "#b98a5a"); r(B + 17, 35, 14, 1, "#d1a575"); // wood
-      r(B + 20, 37, 8, 8, night ? "#ffd98a" : "#5d7a96"); r(B + 24, 37, 1, 8, "#a3a9b1"); // glass doors
+      r(B + 20, 37, 8, 8, night ? "#ffd98a" : "#8a6470"); r(B + 24, 37, 1, 8, "#a3a9b1"); // glass doors
     } else if (id === "laptop") {
       r(X, Y + 9, 16, 6, "#3b3b44"); r(X + 1, Y + 10, 14, 4, "#474752");
-      r(X + 3, Y + 1, 10, 8, "#4b5563"); r(X + 4, Y + 2, 8, 6, "#1e2a4a");
+      r(X + 3, Y + 1, 10, 8, "#4b5563"); r(X + 4, Y + 2, 8, 6, "#2a1118");
       const f = Math.floor(t / 400) % 3;
-      r(X + 5, Y + 3, 4 + f, 1, "#79c0ff"); r(X + 5, Y + 5, 5 - f, 1, "#7ee787"); if (Math.floor(t / 500) % 2) r(X + 5, Y + 7, 1, 1, "#ffffff");
+      r(X + 5, Y + 3, 4 + f, 1, "#ffd45a"); r(X + 5, Y + 5, 5 - f, 1, "#f29db2"); if (Math.floor(t / 500) % 2) r(X + 5, Y + 7, 1, 1, "#ffffff");
       r(X + 2, Y + 9, 12, 2, "#c8ccd6");
     } else if (id === "arcade") {
       r(X + 2, Y - 6, 12, 20, "#2f2c40"); r(X + 2, Y - 8, 12, 3, "#ff7ab6");
       r(X + 4, Y - 3, 8, 7, "#101018");
       const f = Math.floor(t / 220) % 4;
-      r(X + 5 + f, Y - 1, 2, 2, "#7ee787"); r(X + 10 - f, Y + 2, 1, 1, "#ff7ab6");
-      r(X + 3, Y + 6, 10, 2, "#45405a"); r(X + 5, Y + 6, 1, 1, "#e06c75"); r(X + 9, Y + 6, 1, 1, "#79c0ff");
+      r(X + 5 + f, Y - 1, 2, 2, "#ffd45a"); r(X + 10 - f, Y + 2, 1, 1, "#ff7ab6");
+      r(X + 3, Y + 6, 10, 2, "#45405a"); r(X + 5, Y + 6, 1, 1, "#e06c75"); r(X + 9, Y + 6, 1, 1, "#ffd45a");
     } else if (id === "bag") {
       r(X + 1, Y + 8, 14, 6, "#3b3b44"); r(X + 1, Y + 10, 14, 1, "#474752");
       r(X + 3, Y + 3, 10, 8, "#9a6b45"); r(X + 3, Y + 3, 10, 3, "#6e4a2f"); r(X + 7, Y + 5, 2, 2, "#e0b84f");
@@ -305,7 +305,7 @@ export function initWorld({ scrollTo, reduced }) {
     const x = 13 * T + Math.sin(t / 3100) * 120, y = 2.6 * T + Math.sin(t / 1550) * 18;
     const sp = Math.floor(t / 45) % 2;
     r(x + 1, y + 26, 10, 2, "rgba(0,0,0,.35)");                    // shadow on the floor
-    r(x, y, 12, 3, "#a3a9b1"); r(x + 4, y + 3, 4, 2, "#80868f"); r(x + 5, y + 4, 2, 1, "#7ee787");
+    r(x, y, 12, 3, "#a3a9b1"); r(x + 4, y + 3, 4, 2, "#80868f"); r(x + 5, y + 4, 2, 1, "#ffd45a");
     r(x - 1, y - 1, 1, 2, "#80868f"); r(x + 12, y - 1, 1, 2, "#80868f");
     r(x - 3 + sp, y - 2, 5 - sp * 2, 1, "#c8ccd6"); r(x + 10 + sp, y - 2, 5 - sp * 2, 1, "#c8ccd6");
   }
@@ -319,7 +319,7 @@ export function initWorld({ scrollTo, reduced }) {
 
   function draw(t) {
     const night = isNight(), P = { shadow: "rgba(0,0,0,.35)" };
-    const key = document.documentElement.dataset.theme || "paper";
+    const key = document.documentElement.dataset.theme || "day";
     cache[key] ||= paintGround();
     const tx = p.rx * T + 8 - (VW * T) / 2;
     camX = Math.round(Math.max(0, Math.min(W * T - VW * T, tx))); camY = 0;

@@ -1,44 +1,42 @@
 # Nadiia Haidash
 
-### CS student | developer · Helsinki, Finland
+### Data analyst and computer science student at the University of Helsinki
 
-I build interactive software — Unity applications for public spaces, full-stack web products and AI prototypes running on real hardware.
+I turn data into clear decisions and test whether AI answers can be trusted.
 
-[**Portfolio**](https://nadiikka.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/nadiia-haidash) · [itch.io](https://nadiiykka.itch.io/) · [Email](mailto:haidashnadia@gmail.com)
+[**Portfolio**](https://nadiikka.vercel.app/) · [CV (PDF)](https://nadiikka.vercel.app/Nadiia_Haidash_CV.pdf) · [LinkedIn](https://www.linkedin.com/in/nadiia-haidash) · [Email](mailto:haidashnadia@gmail.com)
 
 ```bash
 $ whoami
 nadiia — BSc Computer Science @ University of Helsinki
 $ cat status.txt
-open to software & game development internships
+looking for a summer 2027 internship in data or AI in Helsinki
 ```
 
-## Selected work
+## Case studies
 
-| Project | What it is | Stack |
+Each one is written as question → data → method → findings → limitations on the [portfolio](https://nadiikka.vercel.app/#cases).
+
+| Project | What it shows | Stack |
 | --- | --- | --- |
-| **AeroRozum** | Autonomous drone search system with edge AI and sensor fusion. **Top 5**, Junction × Aalto Defence Hackathon **[Read more](https://blogit.metropolia.fi/tekoalya-tutkimassa/en/2026/05/19/how-metropolia-software-students-worked-with-hardware-and-ai-and-made-it-to-the-top-5-of-finlands-largest-defense-hackathon/)** | Python · Jetson Orin · Computer vision | 
-| **Kutojan Elämää** | Educational game shipped for a museum in Kauhava, built by two developers in three weeks | Unity · C# |
-| **[Connect3](https://github.com/nadiikka/Connect3)** | AI-assisted platform helping older adults and younger family members build shared routines. **Challenge winner**, Junction 2025 | TypeScript · AI |
-| **[Aurum](https://github.com/nadiikka/Aurum)** | Service discovery with voice search; I built the backend for search, bookings and reviews. STUHI Hackathon | JavaScript · React · ElevenLabs |
+| **[Precedent](https://github.com/nadiikka/ArcticExpress26)** | AI market intelligence where every claim links to its source and a backtest grades past forecasts. Arctic Express Hackathon | Python · FastAPI · Claude API |
+| **[Connect3](https://github.com/nadiikka/Connect3)** | Personalised support for older adults from wellbeing signals with SAS Customer Intelligence 360. **Winner, SAS Tech Challenge**, Junction 2025 | SAS CI360 · Python · TypeScript |
+| **[AIAgent audit](https://github.com/nadiikka/AIAgent)** | A text classifier for a student support agent, and an honest re-check of its accuracy: 528 of 10,537 test texts also appear in training | Python · pandas · scikit-learn · Flask |
 
-More games, jam entries and experiments on [itch.io](https://nadiiykka.itch.io/), and the process behind each project on my [portfolio](https://nadiikka.github.io/).
+## Also: games & interactive
+
+- **AeroRozum**: real-time perception for autonomous drones. **Top 5**, Aalto Defense × Junction ([Metropolia blog](https://blogit.metropolia.fi/tekoalya-tutkimassa/en/2026/05/19/how-metropolia-software-students-worked-with-hardware-and-ai-and-made-it-to-the-top-5-of-finlands-largest-defense-hackathon/))
+- **Kutojan Elämää**: educational Unity game for a museum in Kauhava
+- **[Aurum](https://github.com/nadiikka/Aurum)**: database and FastAPI backend for a service-finding platform
+- Game jams and small games on [itch.io](https://nadiiykka.itch.io/), and a pixel game on the portfolio itself
 
 ## Tools
 
-**Game development:** Unity · C# · Blender  
-**Languages:** C# · Python · TypeScript · JavaScript · Java · SQL  
-**Web & backend:** React · Node.js · FastAPI · .NET · Django · Flask  
-**AI & hardware:** Computer vision · Edge AI · LLM integration  
-**Cloud & tools:** AWS · Docker · Git · Figma
+**Data:** SQL · pandas · NumPy · Power BI · Excel · SAS CI360  
+**AI & ML:** scikit-learn · PyTorch · model evaluation · Claude API · OpenAI API  
+**Programming:** Python · Java · C# · JavaScript · TypeScript  
+**Backend & tools:** FastAPI · Flask · Django · Git · Linux · Docker
 
-Always happy to pick up whatever a project needs next.
+## This site
 
-## Background
-
-- BSc Computer Science, University of Helsinki (2026 →)
-- Previously: IT at Metropolia, software engineering (TNTU college), game development (Vuoksi)
-- Game developer in an Erasmus+ BIP team at Łódź University of Technology, building a serious game on misinformation
-- Helsinki Incubators Pathways pre-incubator · volunteer at Slush and Deep Tech Investor Day
-
-I enjoy projects where engineering and design meet — [let's talk](mailto:haidashnadia@gmail.com).
+Plain HTML, CSS and JavaScript modules, set in Recursive and Gochi Hand. The isolines in the header are contours of a generated temperature-like field; the amber one is the freezing line. All content lives in `js/config.js`. After editing it, run `node tools/prerender.mjs` so `index.html` also carries the content for readers without JavaScript and for link previews.
