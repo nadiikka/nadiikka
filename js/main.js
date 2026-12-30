@@ -235,6 +235,45 @@ function closeDrawer() {
   history.replaceState(null, "", location.pathname + location.search);
   lastFocus?.focus?.();
 }
+/* ================= FULL-SIZE SCREENSHOTS =================
+   A screenshot opens over the page, not in a new tab, so it always
+   has a way back: the Close button, Esc, or a click anywhere. */
+function initLightbox() {
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.hidden = true;
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Screenshot");
+  box.innerHTML = `<button class="lightbox__close" type="button">Close</button><figure><img alt="" /><figcaption></figcaption></figure>`;
+  document.body.append(box);
+  const img = $("img", box), cap = $("figcaption", box), btn = $(".lightbox__close", box);
+  let from = null;
+  const open = (a) => {
+    const src = $("img", a);
+    from = a;
+    img.src = a.getAttribute("href");
+    img.alt = src?.alt || "";
+    cap.textContent = a.closest("figure")?.querySelector("figcaption")?.textContent || "";
+    box.hidden = false;
+    btn.focus();
+  };
+  const close = () => { if (box.hidden) return; box.hidden = true; img.removeAttribute("src"); from?.focus?.(); };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".shot a");
+    if (!a) return;
+    e.preventDefault();
+    open(a);
+  });
+  box.addEventListener("click", close);
+  /* capture phase: Esc closes the screenshot first, the study stays open */
+  addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+    if (e.key === "Tab") { e.preventDefault(); btn.focus(); }
+  }, true);
+}
+
 function initDrawer() {
   $$("[data-close]").forEach((el) => el.addEventListener("click", closeDrawer));
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
@@ -278,6 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initDrawer();
   startGame = initWorld({ scrollTo: goFromGame, reduced: REDUCED });
   initPlay();
+  initLightbox();
   renderLab();
   loadGitHub();
   $("#skills").innerHTML = R.skills();
