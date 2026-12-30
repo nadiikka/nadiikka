@@ -158,10 +158,12 @@ export function initWorld({ scrollTo, reduced }) {
   }
 
   /* dialogue */
-  function openDialog(who, lines, link, onEnd) {
+  const moreLabel = moreEl.textContent;
+  function openDialog(who, lines, link, onEnd, label) {
     talk = { lines, i: 0, shown: 0, onEnd };
     whoEl.textContent = who;
     moreEl.hidden = !link;
+    moreEl.textContent = label || moreLabel;
     if (link) { moreEl.href = link; moreEl.target = link.startsWith("#") || link.startsWith("mailto") ? "" : "_blank"; }
     dlg.hidden = false; textEl.textContent = "";
   }
@@ -172,7 +174,7 @@ export function initWorld({ scrollTo, reduced }) {
     openDialog(pl.title, pl.lines, pl.link, () => {
       if (seen.has(id)) return;
       seen.add(id); updateInv(); toast(`${pl.title} ✓`);
-      if (seen.size === ORDER.length && !finished) { finished = true; setTimeout(() => openDialog("Nadiia", WORLD.outro, WORLD.places.mailbox.link), 700); }
+      if (seen.size === ORDER.length && !finished) { finished = true; setTimeout(() => openDialog("Nadiia", WORLD.outro, WORLD.end?.link || WORLD.places.mailbox.link, null, WORLD.end?.label), 700); }
     });
   }
   function advance() {

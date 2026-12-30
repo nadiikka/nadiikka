@@ -121,7 +121,7 @@
     <a class="ledger__row" href="#case-precedent" data-open="precedent">
       <span class="ledger__study"><b>Precedent</b><small>AI market research, built at a hackathon, Dec 2026</small></span>
       <span class="ledger__ask">What did competitors do, and what followed each move?</span>
-      <span class="ledger__result">Every claim traced to a source; forecasts graded by a backtest</span>
+      <span class="ledger__result">All 12 moves in a recorded run passed the source check</span>
     </a>
     <a class="ledger__row" href="#case-connect3" data-open="connect3">
       <span class="ledger__study"><b>Connect3</b><small>Personalisation with SAS, built at a hackathon, Nov 2025</small></span>
@@ -131,13 +131,13 @@
     <a class="ledger__row" href="#case-aiagent" data-open="aiagent">
       <span class="ledger__study"><b>Auditing my own text classifier</b><small>Model evaluation for a student support agent, 2025 – 27</small></span>
       <span class="ledger__ask">How much of my classifier&#39;s accuracy was real?</span>
-      <span class="ledger__result">528 of 10,537 test texts also appear in training</span>
+      <span class="ledger__result">Found a 5% train/test leak in my own evaluation</span>
     </a><!-- /render:cases --></div>
         <div class="case-pages" id="case-pages"><!-- render:case-pages --><article class="case-page" id="case-precedent">
     <h2 class="dl__title" id="title-precedent">Precedent</h2>
     <p class="dl__pitch">Precedent shows founders what their competitors did over the last two years and what followed each move, with a source behind every claim.</p>
       <figure class="shot"><a href="media/precedent-home.webp" target="_blank" rel="noopener" title="Open full size"><img src="media/precedent-home.webp" alt="Precedent&#39;s start page: a field for a company website and four recorded runs to open" width="1500" height="856" loading="lazy" decoding="async" /></a><figcaption>The start page: paste a website, or open a recorded run.</figcaption></figure>
-    <dl class="dl__facts"><div><dt>Role</dt><dd>Strategy, design, development and pitch</dd></div><div><dt>Team</dt><dd>Arctic Express Hackathon, Espoo</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>When</dt><dd>Dec 2026</dd></div><div><dt>Tools</dt><dd>Python, FastAPI, Claude API, Vue</dd></div><div><dt>Result</dt><dd>Every claim traced to a source; forecasts graded by a backtest</dd></div></dl>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Strategy, design, development and pitch</dd></div><div><dt>Team</dt><dd>Arctic Express Hackathon, Espoo</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>When</dt><dd>Dec 2026</dd></div><div><dt>Tools</dt><dd>Python, FastAPI, Claude API, Vue</dd></div><div><dt>Result</dt><dd>All 12 moves in a recorded run passed the source check</dd></div></dl>
     <p class="dl__links"><a href="https://github.com/nadiikka/ArcticExpress26" target="_blank" rel="noopener">Code on GitHub</a></p>
     <ol class="dl__stages">
       <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Question</h3>
@@ -171,7 +171,7 @@
     </ol></article><article class="case-page" id="case-aiagent">
     <h2 class="dl__title" id="title-aiagent">Auditing my own text classifier</h2>
     <p class="dl__pitch">I built an agent that reads a student&#39;s message and points them to the right support. Then I went back and checked how much of its accuracy was real.</p>
-    <dl class="dl__facts"><div><dt>Role</dt><dd>Solo: data, models, Flask API, prompt</dd></div><div><dt>Status</dt><dd>Re-evaluating the model</dd></div><div><dt>When</dt><dd>2025 – 27</dd></div><div><dt>Tools</dt><dd>Python, pandas, scikit-learn, Flask, GPT-4o</dd></div><div><dt>Result</dt><dd>528 of 10,537 test texts also appear in training</dd></div></dl>
+    <dl class="dl__facts"><div><dt>Role</dt><dd>Solo: data, models, Flask API, prompt</dd></div><div><dt>Status</dt><dd>Re-evaluating the model</dd></div><div><dt>When</dt><dd>2025 – 27</dd></div><div><dt>Tools</dt><dd>Python, pandas, scikit-learn, Flask, GPT-4o</dd></div><div><dt>Result</dt><dd>Found a 5% train/test leak in my own evaluation</dd></div></dl>
     <p class="dl__links"><a href="https://github.com/nadiikka/AIAgent" target="_blank" rel="noopener">Code on GitHub</a></p>
     <ol class="dl__stages">
       <li class="dl__stage"><span class="dl__num" aria-hidden="true">1</span><h3>Question</h3>
@@ -371,5 +371,10 @@
     </div>
 
     <script type="module" src="js/main.js"></script>
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

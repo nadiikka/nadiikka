@@ -11,7 +11,7 @@
   --paper-2: #f0e2dd;
   --ink: #2b1a1e;        /* warm black-brown */
   --ink-2: #5b4347;
-  --muted: #8b7275;
+  --muted: #765c60;
   --berry: #7d1d3f;      /* lingonberry ink: name, headings, buttons */
   --on-berry: #fbf3f0;
   --deep: #2a1118;       /* terminal and game */
@@ -177,7 +177,7 @@ mark {
 .term__in { display: flex; align-items: center; gap: 10px; padding: 6px 22px 20px; }
 .term__in label { color: var(--butter); }
 .term__in input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #fff; font: inherit; caret-color: var(--butter); }
-.term__in input::placeholder { color: #8a6a72; font-style: italic; }
+.term__in input::placeholder { color: #a98990; font-style: italic; }
 
 /* ================= SECTIONS ================= */
 .section { padding-top: 136px; }

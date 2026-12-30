@@ -1,0 +1,4 @@
+# Not used by the site: analytics is loaded by a script tag in index.html
+node_modules/
+/package.json
+/package-lock.json

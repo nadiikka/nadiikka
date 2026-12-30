@@ -65,7 +65,7 @@ export const CASES = [
     team: "Arctic Express Hackathon, Espoo",
     role: "Strategy, design, development and pitch",
     stack: ["Python", "FastAPI", "Claude API", "Vue"],
-    result: "Every claim traced to a source; forecasts graded by a backtest",
+    result: "All 12 moves in a recorded run passed the source check",
     pitch:
       "Precedent shows founders what their competitors did over the last two years and what followed each move, with a source behind every claim.",
     links: { github: "https://github.com/nadiikka/ArcticExpress26" },
@@ -129,7 +129,7 @@ export const CASES = [
     year: "2025 – 27",
     role: "Solo: data, models, Flask API, prompt",
     stack: ["Python", "pandas", "scikit-learn", "Flask", "GPT-4o"],
-    result: "528 of 10,537 test texts also appear in training",
+    result: "Found a 5% train/test leak in my own evaluation",
     pitch:
       "I built an agent that reads a student's message and points them to the right support. Then I went back and checked how much of its accuracy was real.",
     links: { github: "https://github.com/nadiikka/AIAgent" },
@@ -305,8 +305,10 @@ export const WORLD = {
   ],
   outro: [
     "That's everything. Thanks for exploring!",
-    "If you'd like to work together, the mailbox is always open.",
+    "If you'd like the short version, my CV is right here.",
   ],
+  /* the button in the last dialogue, after all five places are found */
+  end: { link: "Nadiia_Haidash_CV.pdf", label: "Download my CV" },
   places: {
     studies: {
       title: "Studies",
